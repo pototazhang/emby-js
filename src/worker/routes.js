@@ -247,9 +247,10 @@
       try {
           const iconUrl = this.parsePublicHttpUrl(url.searchParams.get('url'));
           if (!iconUrl) return new Response('Invalid URL', { status: 400 });
-          const r = await fetch(iconUrl.toString(), {
+          const r = await this.fetchPublicHttp(iconUrl, {
             headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36' }
           });
+          if (!r) return new Response('Blocked redirect', { status: 400 });
           if (!r.ok) return new Response('{}', { status: 502, headers: { 'Content-Type': 'application/json' } });
           let txt = await r.text();
 
@@ -268,7 +269,8 @@
         try {
             const target = this.parsePublicHttpUrl(url.searchParams.get('url'));
             if (!target) return new Response('Missing URL', { status: 400 });
-            const imgRes = await fetch(target.toString(), { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36' } });
+            const imgRes = await this.fetchPublicHttp(target, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36' } });
+            if (!imgRes) return new Response('Blocked URL', { status: 400 });
             const h = new Headers(imgRes.headers);
             const contentType = h.get('Content-Type') || '';
             if (!contentType.startsWith('image/')) return new Response('Not an image', { status: 415 });

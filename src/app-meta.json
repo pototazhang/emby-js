@@ -1,11 +1,10 @@
 {
-  "version": "2026.05.31.2",
+  "version": "2026.05.31.3",
   "updateChannels": {
-    "worker": "2026.05.31.2",
-    "docker": "2026.05.31.2"
+    "worker": "2026.05.31.3",
+    "docker": "2026.05.31.3"
   },
   "updateNotes": [
-    "修复 Docker 自更新对 Docker 1.44+ 的兼容问题，不再写死 1.43 API 版本。",
-    "更新 helper 现在会自动读取 Docker daemon 的实际 API 版本，避免点更新后只提示成功但实际未替换容器。"
+    "加固 URL 安全校验（parsePublicHttpUrl），拦截方括号 IPv6（[::1]）、IPv4 映射 IPv6（[::ffff:127.0.0.1]）、内网保留段及 /proxy-img 与 /api/fetch-icons 的跨内网重定向（SSRF 防护）。"
   ]
 }
